@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case n + 1 = 1 has the single term k = 0 and gives B₁ = 1, as printed in OEIS line 269.",
+      "clause": "q-bell-recurrence",
+      "conclusion": "Row zero is one. A successor row sums earlier q-Bell rows using the integer binomial weights and the powers X ^ k.",
+      "definitions": "The frozen ring ℤ[x] is Polynomial ℤ. The variable is X, and C embeds the binomial weight as a constant polynomial.",
+      "dependencies": "The target uses Mathlib polynomial and finite sum operations. The fixed qBell definition has exactly the same two equations.",
+      "hypotheses": "The recurrence applies at positive row indices. Lean writes the current row as n + 1, so the binomial top index is n.",
+      "nonvacuity": "The zero row fixes the initial value, and each recursive index k is strictly below the row under definition.",
+      "quantifiers": "The row index is a natural number. In a successor row, k ranges from 0 through the predecessor n via Fin (n + 1).",
+      "scope_and_credit": "OEIS A126347 NAME line 131 supplies the q-Bell recurrence. Paul D. Hanna is credited for the entry and Kurkov for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the prefix is empty. For k = n + 1 the prefix ends at column n of the prior row.",
+      "clause": "triangular-recurrence",
+      "conclusion": "The Lean equation reproduces the same triangular recurrence for each in-range pair, with R(0,0) equal to one.",
+      "definitions": "The first term is the preceding diagonal. The second is X to the current row index times the prior row prefix Finset.range k.",
+      "dependencies": "The expression uses Mathlib polynomial addition, multiplication and a finite sum. The fixed kurkovR has the same equations.",
+      "hypotheses": "For current row n + 1 and k ≤ n + 1, every summed column j is below k and therefore in the preceding row n.",
+      "nonvacuity": "The base specifies R(0,0), and every in-range successor entry depends on already defined in-range prior-row entries.",
+      "quantifiers": "The recurrence ranges over positive rows and columns 0 ≤ k ≤ n. The Lean function has all natural pairs as its domain.",
+      "scope_and_credit": "Kurkov introduced the recurrence in FORMULA line 247. Lean fills extra row-zero columns with zero outside the source triangle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry R(0,0) is the prescribed base. The zero-index conclusion uses B₁ = 1.",
+      "clause": "index-and-empty-sum",
+      "conclusion": "The empty prefix contributes zero, so the column-zero value R(n,0) is the preceding diagonal R(n−1,n−1).",
+      "definitions": "The variables x and q are names for the same indeterminate X. Finset.range 0 has no elements.",
+      "dependencies": "The target represents the empty sum with Finset.range. OEIS OFFSET and EXAMPLE establish the starting row.",
+      "hypotheses": "The positive-row condition supplies a predecessor. The allowed columns include zero at every positive row.",
+      "nonvacuity": "Column zero exists in all rows, and the zero-index convention is visible in the printed B(0,q) and B(1,q) examples.",
+      "quantifiers": "Rows start at natural number zero. The empty prefix arises at k = 0 in each positive row.",
+      "scope_and_credit": "OEIS A126347 OFFSET lines 181–184 and EXAMPLE lines 265–269 give the indexing, and FORMULA line 247 gives the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For B₁ the degree is zero and the singleton coefficient is one. The general reversal includes both endpoints of the range.",
+      "clause": "reversal-degree",
+      "conclusion": "At index n + 1 the pinned natural degree equals binomial(n+1,2), so the coefficient at j becomes the coefficient at d_n−j.",
+      "definitions": "The source coefficients are those of B_{n+1}. Mathlib polynomial reverse reflects coefficients at the natural degree.",
+      "dependencies": "OEIS EXAMPLE line 263 states row length. The pinned qBell_monic_degree at lines 33–81 identifies this reversal with Mathlib reverse.",
+      "hypotheses": "The degree follows from the q-Bell definition. The fixed lemma qBell_monic_degree establishes monicity and triangular degree at all rows.",
+      "nonvacuity": "Monicity gives a genuine leading term for every q-Bell row and confirms that the fixed row length agrees with its degree.",
+      "quantifiers": "For each natural n the coefficient expansion covers j from zero through the triangular degree d_n of row n + 1.",
+      "scope_and_credit": "The degree comparison implements the source’s reversed row convention. Kurkov posed the equality, and TrureTuring formalized its proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the two sides equal the constant one. At positive indices the diagonal recurrence uses only the preceding row.",
+      "clause": "universal-diagonal-identity",
+      "conclusion": "The source poses the equality of these two polynomials. The Lean target states this equality, and the pinned result proves it.",
+      "definitions": "The left side is the diagonal polynomial of row n. The right side is the coefficient reversal of the succeeding q-Bell row.",
+      "dependencies": "The fixed result takes any natural n. Solution.lean identifies both recursive definitions and applies that theorem at the same n.",
+      "hypotheses": "Both families are fixed in Polynomial ℤ. The universal conclusion imposes no extra premises or specialization of the indeterminate.",
+      "nonvacuity": "Row zero supplies an instance, and the two recurrences determine the polynomials at each natural index in the conclusion.",
+      "quantifiers": "The frozen phrase “for every n ≥ 0” gives the universal binder ∀ n : ℕ, covering zero and every positive index.",
+      "scope_and_credit": "Kurkov signed the conjecture on 6 July 2025 in FORMULA line 247. The later fixed TrureTuring declaration proves the entire identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de96064dca9790d17b824fffb35143b1ba0d50b8f76efd0caa1cf38699df9350",
+  "repository": "lean4human/L4H-20261210-144111-F0C8-KurkovA126347ReversedQBellRows",
+  "reviewer_operation": "site-review-LrXUqT54Iht4PZYzrS92seBJSpR_S2pnhE6fCtSY4PI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS FORMULA conjecture gives a single universal diagonal equality and the triangular recurrence. NAME gives the q-Bell recurrence, OFFSET and the first printed rows fix the zero-based indexing, and EXAMPLE states the row length. The frozen recurrences, index convention, degree comparison and universal equality account for these components. The other FORMULA and COMMENTS passages are stated as assertions and cross-references.",
+  "source_digest": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6",
+  "target_id": "proposition"
+}

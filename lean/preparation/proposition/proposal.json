@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the q-Bell polynomials $B_n(x)\\in\\mathbb{Z}[x]$ by $B_0(x)=1$ and, for every integer $n\\ge 1$,\n$$\nB_n(x)=\\sum_{k=0}^{n-1}\\binom{n-1}{k}B_k(x)x^k.\n$$",
+      "id": "q-bell-recurrence",
+      "lean_fragment": "noncomputable def kurkovA126347QBell : ℕ → Polynomial ℤ\n  | 0 => 1\n  | n + 1 =>\n      ∑ k : Fin (n + 1),\n        C (n.choose k : ℤ) * kurkovA126347QBell k * X ^ (k : ℕ)\ntermination_by n => n\ndecreasing_by omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the same polynomial ring, let $R(0,0)=1$ and, for $n\\ge 1$ and $0\\le k\\le n$, define\n$$\nR(n,k)=R(n-1,n-1)+x^n\\sum_{j=0}^{k-1}R(n-1,j).\n$$",
+      "id": "triangular-recurrence",
+      "lean_fragment": "noncomputable def kurkovA126347R : ℕ → ℕ → Polynomial ℤ\n  | 0, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k =>\n      kurkovA126347R n n + X ^ (n + 1) * ∑ j ∈ range k, kurkovA126347R n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows are indexed from zero. The indeterminate $x$ corresponds to $q$ in the OEIS definition of $B_n$. For $n\\ge 1$, the sum in $R(n,0)$ is empty and equals zero, so the recurrence uses only entries of the previous row.",
+      "id": "index-and-empty-sum",
+      "lean_fragment": "noncomputable def kurkovA126347R : ℕ → ℕ → Polynomial ℤ\n  | 0, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k =>\n      kurkovA126347R n n + X ^ (n + 1) * ∑ j ∈ range k, kurkovA126347R n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, write $B_{n+1}(x)=\\sum_{j=0}^{d_n}b_{n+1,j}x^j$ with $d_n=\\binom{n+1}{2}$. Kurkov conjectured that, for every $n\\ge 0$,",
+      "id": "reversal-degree",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, kurkovA126347R n n = (kurkovA126347QBell (n + 1)).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, write $B_{n+1}(x)=\\sum_{j=0}^{d_n}b_{n+1,j}x^j$ with $d_n=\\binom{n+1}{2}$. Kurkov conjectured that, for every $n\\ge 0$,\n$$\nR(n,n)=\\sum_{j=0}^{d_n}b_{n+1,j}x^{d_n-j}.\n$$",
+      "id": "universal-diagonal-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, kurkovA126347R n n = (kurkovA126347QBell (n + 1)).reverse",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e0a0d215a0a029415371a97240af43c45e30875",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the equality of integer polynomials for every natural row index. The pinned TrureTuring theorem proves the full identity and the candidate transfers it by identifying the two recurrences.",
+      "credit": "Mikhail Kurkov proposed the equality in OEIS A126347 on 6 July 2025. Paul D. Hanna is named in the AUTHOR field. TrureTuring supplies the subsequent Lean proof.",
+      "motivation": "The conjecture connects a triangular recurrence built from previous-row prefixes with the binomial recurrence for q-Bell polynomials.",
+      "statement": "Define the q-Bell polynomials $B_n(x)\\in\\mathbb{Z}[x]$ by $B_0(x)=1$ and, for every integer $n\\ge 1$,\n$$\nB_n(x)=\\sum_{k=0}^{n-1}\\binom{n-1}{k}B_k(x)x^k.\n$$\nIn the same polynomial ring, let $R(0,0)=1$ and, for $n\\ge 1$ and $0\\le k\\le n$, define\n$$\nR(n,k)=R(n-1,n-1)+x^n\\sum_{j=0}^{k-1}R(n-1,j).\n$$\nFor each $n\\ge 0$, write $B_{n+1}(x)=\\sum_{j=0}^{d_n}b_{n+1,j}x^j$ with $d_n=\\binom{n+1}{2}$. Kurkov conjectured that, for every $n\\ge 0$,\n$$\nR(n,n)=\\sum_{j=0}^{d_n}b_{n+1,j}x^{d_n-j}.\n$$",
+      "title": "Kurkov’s conjecture on reversed q-Bell row polynomials (OEIS A126347)"
+    },
+    "zh": {
+      "contribution": "冻结目标在整系数多项式环中陈述对每个自然数行号成立的恒等式。固定版本的 TrureTuring 定理证明完整恒等式，解答通过两组对应的递推定义引用该定理。",
+      "credit": "Mikhail Kurkov 于 2025 年 7 月 6 日在 OEIS A126347 的 FORMULA 栏提出猜想。条目的 AUTHOR 栏署名为 Paul D. Hanna。其后的 Lean 证明由 TrureTuring 提供。",
+      "motivation": "该猜想把在上一行上取前缀和得到的三角递推，与带二项式权重的 q-贝尔递推联系起来。",
+      "statement": "在 $\\mathbb{Z}[x]$ 中定义 q-贝尔多项式 $B_n(x)$。令 $B_0(x)=1$，并对每个整数 $n\\ge 1$ 令\n$$\nB_n(x)=\\sum_{k=0}^{n-1}\\binom{n-1}{k}B_k(x)x^k.\n$$\n在同一多项式环中，令 $R(0,0)=1$，并对 $n\\ge 1$、$0\\le k\\le n$ 递推定义\n$$\nR(n,k)=R(n-1,n-1)+x^n\\sum_{j=0}^{k-1}R(n-1,j).\n$$\n对每个 $n\\ge 0$，取 $d_n=\\binom{n+1}{2}$，并记 $B_{n+1}(x)=\\sum_{j=0}^{d_n}b_{n+1,j}x^j$。库尔科夫猜想，对每个 $n\\ge 0$ 都有\n$$\nR(n,n)=\\sum_{j=0}^{d_n}b_{n+1,j}x^{d_n-j}.\n$$",
+      "title": "库尔科夫的 q-贝尔行多项式反序猜想（OEIS A126347）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-144111-F0C8-KurkovA126347ReversedQBellRows",
+  "review_scope": {
+    "boundary_cases": "The zero rows carry the two base values. The empty prefix leaves the prior diagonal, and n = 0 compares two constant polynomials equal to one.",
+    "correspondence": {
+      "conclusion": "The diagonal of the triangle at index n equals the coefficient reversal of the q-Bell polynomial at index n + 1.",
+      "correspondence": "The Lean successor clause supplies the shifted binomial coefficient, range k implements the prefix and reverse uses the verified triangular degree.",
+      "definitions": "The two Lean functions have the initial values and recurrence equations in the source. The known triangular degree identifies Mathlib reverse with the source reversal.",
+      "hypotheses": "The recurrences apply at positive row indices and the triangle uses columns from zero to the current diagonal. The final equality has one natural binder and no additional premises.",
+      "reviewer": "site-review-LrXUqT54Iht4PZYzrS92seBJSpR_S2pnhE6fCtSY4PI",
+      "scope": "The single conjecture covers all natural indices. The row generating formula, row sums and other cross-references are adjacent statements in the OEIS entry.",
+      "source_statement": "OEIS FORMULA line 247 gives the relation between the diagonal and the reversal of the following row. NAME, OFFSET and EXAMPLE supply the definitions and indexing."
+    },
+    "dependencies": "The target imports Mathlib.Algebra.Polynomial.BigOperators. The candidate solution imports the pinned TrureTuring module containing the exact diagonal theorem and its supporting degree result.",
+    "domains": "Both families produce Polynomial ℤ from natural indices. The OEIS notation q and the frozen notation x name the same indeterminate X.",
+    "nonvacuity": "The target includes n = 0 with R(0,0) = B₁ = 1, and the two finite recurrences define all subsequent in-range terms.",
+    "preparer": "site-publication-6e0a0d215a0a029415371a97240af43c45e30875",
+    "reviewer": "site-review-LrXUqT54Iht4PZYzrS92seBJSpR_S2pnhE6fCtSY4PI",
+    "source_sha256": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6",
+    "target_digest": "1376cbaf5dc31331bb69cc9d5be95b3d26f0c284bb74b15939d0dc1635420a94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A126347, FORMULA (%F), the conjecture beginning “Conjecture: R(n,n) is the (n+1)-th reversed row polynomial”, signed Mikhail Kurkov and dated 6 July 2025. NAME (%N), OFFSET and EXAMPLE specify the row recurrence, indexing and length.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov posed the full diagonal identity in OEIS A126347 on 6 July 2025. Paul D. Hanna is credited for the OEIS entry. The TrureTuring team later proved the full identity in Lean, including row zero.",
+    "revision": "6e0a0d215a0a029415371a97240af43c45e30875",
+    "sha256": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6"
+  },
+  "source_digest": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6",
+  "sources": {
+    "README.md": {
+      "sha256": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.BigOperators\n\nopen Finset Polynomial\nopen scoped BigOperators Polynomial\n\n/-- The q-Bell row polynomials of OEIS A126347. -/\nnoncomputable def kurkovA126347QBell : ℕ → Polynomial ℤ\n  | 0 => 1\n  | n + 1 =>\n      ∑ k : Fin (n + 1),\n        C (n.choose k : ℤ) * kurkovA126347QBell k * X ^ (k : ℕ)\ntermination_by n => n\ndecreasing_by omega\n\n/-- Kurkov's recurrence with zero in the extra columns of row zero. -/\nnoncomputable def kurkovA126347R : ℕ → ℕ → Polynomial ℤ\n  | 0, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k =>\n      kurkovA126347R n n + X ^ (n + 1) * ∑ j ∈ range k, kurkovA126347R n j\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, kurkovA126347R n n = (kurkovA126347QBell (n + 1)).reverse\n",
+    "state": "preparing",
+    "target_digest": "1376cbaf5dc31331bb69cc9d5be95b3d26f0c284bb74b15939d0dc1635420a94"
+  },
+  "target_id": "proposition"
+}
