@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-144111-F0C8-KurkovA126347ReversedQBellRows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the q-Bell polynomials $B_n(x)\\in\\mathbb{Z}[x]$ by $B_0(x)=1$ and, for every integer $n\\ge 1$,\n$$\nB_n(x)=\\sum_{k=0}^{n-1}\\binom{n-1}{k}B_k(x)x^k.\n$$\nIn the same polynomial ring, let $R(0,0)=1$ and, for $n\\ge 1$ and $0\\le k\\le n$, define\n$$\nR(n,k)=R(n-1,n-1)+x^n\\sum_{j=0}^{k-1}R(n-1,j).\n$$\nFor each $n\\ge 0$, write $B_{n+1}(x)=\\sum_{j=0}^{d_n}b_{n+1,j}x^j$ with $d_n=\\binom{n+1}{2}$. Kurkov conjectured that, for every $n\\ge 0$,\n$$\nR(n,n)=\\sum_{j=0}^{d_n}b_{n+1,j}x^{d_n-j}.\n$$",
+          "title": "Kurkov’s conjecture on reversed q-Bell row polynomials (OEIS A126347)",
+          "value": "The identity relates a triangular recurrence built from prefix sums to the q-Bell recurrence with binomial weights, and gives the reversed coefficients of each successive q-Bell row."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{Z}[x]$ 中定义 q-贝尔多项式 $B_n(x)$。令 $B_0(x)=1$，并对每个整数 $n\\ge 1$ 令\n$$\nB_n(x)=\\sum_{k=0}^{n-1}\\binom{n-1}{k}B_k(x)x^k.\n$$\n在同一多项式环中，令 $R(0,0)=1$，并对 $n\\ge 1$、$0\\le k\\le n$ 递推定义\n$$\nR(n,k)=R(n-1,n-1)+x^n\\sum_{j=0}^{k-1}R(n-1,j).\n$$\n对每个 $n\\ge 0$，取 $d_n=\\binom{n+1}{2}$，并记 $B_{n+1}(x)=\\sum_{j=0}^{d_n}b_{n+1,j}x^j$。库尔科夫猜想，对每个 $n\\ge 0$ 都有\n$$\nR(n,n)=\\sum_{j=0}^{d_n}b_{n+1,j}x^{d_n-j}.\n$$",
+          "title": "库尔科夫的 q-贝尔行多项式反序猜想（OEIS A126347）",
+          "value": "该等式把逐行取前缀和的三角递推与带二项式权重的 q-贝尔递推联系起来，并给出 q-贝尔各后续行的反序系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A126347, FORMULA (%F), the conjecture beginning “Conjecture: R(n,n) is the (n+1)-th reversed row polynomial”, signed Mikhail Kurkov and dated 6 July 2025. NAME (%N), OFFSET and EXAMPLE specify the row recurrence, indexing and length.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed the full diagonal identity in OEIS A126347 on 6 July 2025. Paul D. Hanna is credited for the OEIS entry. The TrureTuring team later proved the full identity in Lean, including row zero.",
+        "revision": "6e0a0d215a0a029415371a97240af43c45e30875",
+        "sha256": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6"
+      },
+      "state": "preparing",
+      "target_digest": "1376cbaf5dc31331bb69cc9d5be95b3d26f0c284bb74b15939d0dc1635420a94"
+    }
+  }
 }
