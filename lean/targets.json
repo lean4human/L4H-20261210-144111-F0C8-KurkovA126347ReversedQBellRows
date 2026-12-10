@@ -24,6 +24,30 @@
           "value": "该等式把逐行取前缀和的三角递推与带二项式权重的 q-贝尔递推联系起来，并给出 q-贝尔各后续行的反序系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero rows carry the two base values. The empty prefix leaves the prior diagonal, and n = 0 compares two constant polynomials equal to one.",
+        "correspondence": {
+          "conclusion": "The diagonal of the triangle at index n equals the coefficient reversal of the q-Bell polynomial at index n + 1.",
+          "correspondence": "The Lean successor clause supplies the shifted binomial coefficient, range k implements the prefix and reverse uses the verified triangular degree.",
+          "definitions": "The two Lean functions have the initial values and recurrence equations in the source. The known triangular degree identifies Mathlib reverse with the source reversal.",
+          "hypotheses": "The recurrences apply at positive row indices and the triangle uses columns from zero to the current diagonal. The final equality has one natural binder and no additional premises.",
+          "reviewer": "site-review-LrXUqT54Iht4PZYzrS92seBJSpR_S2pnhE6fCtSY4PI",
+          "scope": "The single conjecture covers all natural indices. The row generating formula, row sums and other cross-references are adjacent statements in the OEIS entry.",
+          "source_statement": "OEIS FORMULA line 247 gives the relation between the diagonal and the reversal of the following row. NAME, OFFSET and EXAMPLE supply the definitions and indexing."
+        },
+        "dependencies": "The target imports Mathlib.Algebra.Polynomial.BigOperators. The candidate solution imports the pinned TrureTuring module containing the exact diagonal theorem and its supporting degree result.",
+        "domains": "Both families produce Polynomial ℤ from natural indices. The OEIS notation q and the frozen notation x name the same indeterminate X.",
+        "evidence": {
+          "audit_sha256": "71af459b27e6d1ad41b4b0c26aff8f49c115c3029724f96d6d98c037c8bf0d3b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de96064dca9790d17b824fffb35143b1ba0d50b8f76efd0caa1cf38699df9350"
+        },
+        "nonvacuity": "The target includes n = 0 with R(0,0) = B₁ = 1, and the two finite recurrences define all subsequent in-range terms.",
+        "preparer": "site-publication-6e0a0d215a0a029415371a97240af43c45e30875",
+        "reviewer": "site-review-LrXUqT54Iht4PZYzrS92seBJSpR_S2pnhE6fCtSY4PI",
+        "source_sha256": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6",
+        "target_digest": "1376cbaf5dc31331bb69cc9d5be95b3d26f0c284bb74b15939d0dc1635420a94"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "6e0a0d215a0a029415371a97240af43c45e30875",
         "sha256": "55ad0bc1bdeaf99ac2a36cfb183181751822dcd33da7f2f03714b3aca902dbf6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1376cbaf5dc31331bb69cc9d5be95b3d26f0c284bb74b15939d0dc1635420a94"
     }
   }
